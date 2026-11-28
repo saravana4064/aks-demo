@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./backend
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8090:80"
+    environment:
+      NGINX_RESOLVER: 127.0.0.11
+      BACKEND_UPSTREAM: backend:8080
+    depends_on:
+      - backend

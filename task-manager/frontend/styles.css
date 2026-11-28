@@ -1,0 +1,140 @@
+:root {
+  --paper: #f6f1e7;
+  --ink: #1c1915;
+  --muted: #6f675d;
+  --line: #e2d8c8;
+  --card: #fffdf8;
+  --accent: #1f6b4a;
+  --danger: #9c341f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+main {
+  width: min(40rem, calc(100% - 2rem));
+  margin: 3rem auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.mark {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 0.25rem 0 0;
+  font-size: 3rem;
+  letter-spacing: -0.04em;
+}
+
+.health {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #ece4d6;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.health.ok { background: #e4f3df; color: var(--accent); }
+.health.down { background: #fde4de; color: var(--danger); }
+
+form {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.error {
+  color: var(--danger);
+  min-height: 1.2rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+li:first-child { border-top: 0; }
+
+li.done .title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.empty {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.delete {
+  background: transparent;
+  color: var(--danger);
+  padding: 0.35rem 0.5rem;
+}
+
+@media (max-width: 640px) {
+  main { margin: 1.5rem auto; }
+  h1 { font-size: 2.4rem; }
+  form { flex-direction: column; }
+}

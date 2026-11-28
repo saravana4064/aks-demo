@@ -1,0 +1,14 @@
+The task manager is installed.
+
+Frontend service: {{ .Values.frontend.name }}
+Backend service: {{ .Values.backend.name }}
+
+{{- if .Values.ingress.enabled }}
+
+Public address:
+
+  kubectl get ingress {{ .Values.frontend.name }}
+{{- else }}
+
+Ingress is disabled. The frontend Service is only reachable inside the cluster.
+{{- end }}

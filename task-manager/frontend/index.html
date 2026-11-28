@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="mark">Task manager</p>
+        <h1>Today</h1>
+      </div>
+      <p id="health" class="health">Checking</p>
+    </header>
+    <form id="task-form">
+      <label class="sr" for="title">New task</label>
+      <input id="title" name="title" placeholder="Add a task" maxlength="200" required>
+      <button type="submit">Add</button>
+    </form>
+    <p id="error" class="error" hidden></p>
+    <ul id="tasks"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

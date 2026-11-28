@@ -1,0 +1,7 @@
+.DS_Store
+az details
+
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info

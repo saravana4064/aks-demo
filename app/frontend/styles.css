@@ -1,0 +1,124 @@
+:root {
+  --paper: #f4efe6;
+  --ink: #1c1914;
+  --muted: #6f685e;
+  --panel: #1d3c34;
+  --panel-text: #f7f4ee;
+  --accent: #e6f26d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+}
+
+.identity,
+.address {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 3rem 3.5rem 3.5rem;
+}
+
+.address {
+  background: var(--panel);
+  color: var(--panel-text);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.address .eyebrow {
+  color: #b7c7c1;
+}
+
+h1,
+.ip {
+  margin: 0.45rem 0 0;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  font-weight: 650;
+}
+
+.ip {
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+button {
+  align-self: flex-start;
+  margin-top: 2rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.15rem;
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status {
+  min-height: 1.2rem;
+  margin: 0.8rem 0 0;
+  color: #d7e36a;
+  font-size: 0.9rem;
+}
+
+.status.error {
+  color: #ffb4a8;
+}
+
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .identity,
+  .address {
+    min-height: 46vh;
+    padding: 2rem 1.35rem;
+  }
+
+  h1 {
+    max-width: none;
+  }
+}
